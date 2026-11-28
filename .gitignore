@@ -1,0 +1,13 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Compilación de .NET
+[Bb]in/
+[Oo]bj/
+
+# Archivos temporales
+*.cache
+*.log
