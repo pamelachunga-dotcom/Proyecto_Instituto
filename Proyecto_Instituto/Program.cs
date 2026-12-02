@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Proyecto_Instituto.Data;
+using Proyecto_Instituto.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IAlumnoService, AlumnoService>();
 
 builder.Services.AddDbContext<InstitutoDbContext>(options =>
     options.UseSqlServer(
