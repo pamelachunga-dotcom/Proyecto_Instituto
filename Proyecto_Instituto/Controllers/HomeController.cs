@@ -1,14 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 using Proyecto_Instituto.Models;
+using Proyecto_Instituto.Services;
 using System.Diagnostics;
 
 namespace Proyecto_Instituto.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IDashboardService _dashboardService;
+
+        public HomeController(IDashboardService dashboardService)
         {
-            return View();
+            _dashboardService = dashboardService;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var dashboard = await _dashboardService.ObtenerDashboardAsync();
+            return View(dashboard);
         }
 
         public IActionResult Privacy()
